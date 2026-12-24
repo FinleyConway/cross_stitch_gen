@@ -3,13 +3,18 @@ use image::{DynamicImage, GenericImageView};
 
 #[derive(Debug, Default, Clone)]
 pub struct KeyPosition<'a> {
+    symbol: Option<char>,
     thread: Option<&'a DMC>,
 }
 
 pub struct StitchGen;
 
 impl StitchGen {
+    const SYMBOLS: &str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+*#@%&=?";
+
     pub fn create<'a>(image: &DynamicImage, lookup: &'a DMCLookup) -> Vec<KeyPosition<'a>> {
+        let mut symbols: Vec<&str> = Vec::new();
+
         return image
             .pixels()
             .map(|(_, _, pixel)| {
@@ -25,7 +30,22 @@ impl StitchGen {
                     lookup.best_match(&colour)
                 };
 
-                KeyPosition { thread }
+                // assign a symbol to this thread
+                let symbol = thread.and_then(|t| {
+                    // get index from stitch id
+                    let index = match symbols.iter().position(|&id| id == t.id()) {
+                        Some(i) => i,
+                        None => {
+                            // create and provide index if symbol doesnt exist
+                            symbols.push(&t.id());
+                            symbols.len() - 1
+                        }
+                    };
+
+                    Self::SYMBOLS.chars().nth(index)
+                });
+
+                KeyPosition { symbol, thread }
             })
             .collect();
     }
