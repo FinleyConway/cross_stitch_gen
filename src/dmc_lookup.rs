@@ -8,7 +8,7 @@ impl HexColour {
     fn distance(&self, other: &HexColour) -> u32 {
         // get hex bytes
         let a = self.0.to_be_bytes();
-        let b = self.0.to_be_bytes();
+        let b = other.0.to_be_bytes();
 
         return a
             .iter()
@@ -22,6 +22,16 @@ impl HexColour {
 pub struct DMC {
     id: String,
     name: String,
+}
+
+impl DMC {
+    pub fn id(&self) -> &str {
+        return &self.id;
+    }
+
+    pub fn name(&self) -> &str {
+        return &self.name;
+    }
 }
 
 #[derive(Debug, thiserror::Error)]
