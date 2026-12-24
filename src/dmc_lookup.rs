@@ -2,7 +2,7 @@ use std::collections::{HashMap, HashSet};
 use std::str;
 
 #[derive(PartialEq, Eq, Hash, Debug)]
-pub struct HexColour(u32);
+pub struct HexColour(pub u32);
 
 impl HexColour {
     fn distance(&self, other: &HexColour) -> u32 {
@@ -81,11 +81,11 @@ impl DMCLookup {
         return self.lookup.contains_key(&hex);
     }
 
-    pub fn closest(&self, target: &HexColour) -> Option<&DMC> {
+    pub fn closest(&self, target: HexColour) -> Option<&DMC> {
         return self
             .lookup
             .iter()
-            .min_by_key(|(hex, _)| hex.distance(target))
+            .min_by_key(|(hex, _)| hex.distance(&target))
             .map(|(_, dmc)| dmc);
     }
 }
