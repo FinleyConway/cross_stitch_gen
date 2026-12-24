@@ -1,6 +1,6 @@
 use super::dmc::DMC;
 use super::hex_colour::HexColour;
-use std::collections::{HashMap, HashSet};
+use std::collections::HashSet;
 use std::str;
 
 #[derive(Debug, thiserror::Error)]
@@ -13,7 +13,7 @@ pub enum LoadError {
 }
 
 pub struct DMCLookup {
-    lookup: HashMap<HexColour, DMC>,
+    lookup: Vec<(HexColour, DMC)>,
     owned: HashSet<String>,
 }
 
@@ -47,13 +47,13 @@ impl DMCLookup {
         return self
             .lookup
             .iter()
-            .min_by_key(|(hex, _)| hex.distance(&target))
+            .min_by_key(|(hex, _)| hex.distance(target))
             .map(|(_, dmc)| dmc);
     }
 
-    fn create_dmc_lookup(path: &str) -> Result<HashMap<HexColour, DMC>, LoadError> {
+    fn create_dmc_lookup(path: &str) -> Result<Vec<(HexColour, DMC)>, LoadError> {
         let mut rdr = csv::Reader::from_path(path)?;
-        let mut lookup = HashMap::new();
+        let mut lookup = Vec::new();
 
         for result in rdr.records() {
             let record = result?;
@@ -65,14 +65,14 @@ impl DMCLookup {
                 let hex: u32 = u32::from_str_radix(hex.trim().trim_start_matches('#'), 16)?;
                 let [_, r, g, b] = hex.to_be_bytes();
 
-                lookup.insert(
+                lookup.push((
                     HexColour(hex),
                     DMC {
                         id,
                         name,
                         rgb: [r, g, b],
                     },
-                );
+                ));
             }
         }
 
