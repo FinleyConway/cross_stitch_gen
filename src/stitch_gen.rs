@@ -1,5 +1,5 @@
 use crate::dmc_lookup::{DMC, DMCLookup, HexColour};
-use image::{DynamicImage, GenericImageView};
+use imageproc::image::{DynamicImage, GenericImageView};
 
 #[derive(Debug, Default, Clone)]
 pub struct KeyPosition<'a> {

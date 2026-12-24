@@ -4,6 +4,8 @@ mod stitch_gen;
 use dmc_lookup::DMCLookup;
 use stitch_gen::StitchGen;
 
+use imageproc::image;
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let path = "/var/home/finley/Desktop/Duck.png";
     let image = image::open(&path)?;
@@ -18,6 +20,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     for key in keys {
         println!("{key:?}");
     }
-        
+
     return Ok(());
 }
