@@ -240,6 +240,7 @@ dependencies = [
 name = "cross_stitch_gen"
 version = "0.1.0"
 dependencies = [
+ "ab_glyph",
  "csv",
  "imageproc",
  "thiserror",
