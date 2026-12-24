@@ -49,6 +49,8 @@ pub struct DMCLookup {
 }
 
 impl DMCLookup {
+    const MAX_DISTANCE: u32 = 38 * 38; // 38 units apart
+    
     pub fn load(owned_path: &str, dmc_path: &str) -> Result<Self, LoadError> {
         let mut rdr = csv::Reader::from_path(dmc_path)?;
         let mut lookup = HashMap::new();
@@ -87,11 +89,19 @@ impl DMCLookup {
         return self.owned.contains(dmc_id);
     }
 
-    pub fn contains(&self, hex: HexColour) -> bool {
-        return self.lookup.contains_key(&hex);
-    }
+    pub fn best_match(&self, target: &HexColour) -> Option<&DMC> {
+        let owned = self
+            .lookup
+            .iter()
+            .filter(|(_, dmc)| self.owns(&dmc.id))
+            .min_by_key(|(hex, _)| hex.distance(target))
+            .filter(|(hex, _)| hex.distance(target) <= Self::MAX_DISTANCE)
+            .map(|(_, dmc)| dmc);
 
-    pub fn closest(&self, target: HexColour) -> Option<&DMC> {
+        return owned.or_else(|| self.closest(target));
+    }
+    
+    fn closest(&self, target: &HexColour) -> Option<&DMC> {
         return self
             .lookup
             .iter()
