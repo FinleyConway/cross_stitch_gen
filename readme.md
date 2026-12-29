@@ -1,4 +1,4 @@
-# cross_stitch gen
+# cross_stitch_gen
 
 Batch processes images into cross stitch templates considering DMC threads that you own before suggesting from a range of existing DMC threads.
 
@@ -17,7 +17,6 @@ dmc
 725
 780
 921
-
 ```
 2. Put images you want to convert inside of in_images
 3. Run `cross_stitch_gen` executable
