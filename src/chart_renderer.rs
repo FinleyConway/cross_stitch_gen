@@ -22,7 +22,7 @@ impl ChartRenderer {
     const WHITE: Rgb<u8> = Rgb([255, 255, 255]);
 
     pub fn new() -> Self {
-        let font = FontRef::try_from_slice(include_bytes!("../dejavu-sans.extralight.ttf"))
+        let font = FontRef::try_from_slice(include_bytes!("../fonts/dejavu-sans.extralight.ttf"))
             .expect("invalid font");
 
         return Self { font };
