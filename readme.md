@@ -23,7 +23,7 @@ dmc
 3. Run `cross_stitch_gen` executable
 4. Look inside out_images to see all processed images
 
-# Example template:
+## Example template:
 <div style="text-align: center;">
     <img src="example_template.png" style="display: block; margin: 0 auto;">
 </div>
