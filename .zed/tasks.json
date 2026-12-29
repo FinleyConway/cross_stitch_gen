@@ -1,0 +1,27 @@
+[
+  {
+    "label": "build debug linux",
+    "command": "./build.sh debug linux cross_stitch_gen",
+    "hide": "on_success",
+  },
+  {
+    "label": "build debug windows",
+    "command": "./build.sh debug windows cross_stitch_gen",
+    "hide": "on_success",
+  },
+  {
+    "label": "build release linux",
+    "command": "./build.sh release linux cross_stitch_gen",
+    "hide": "on_success",
+  },
+  {
+    "label": "build release windows",
+    "command": "./build.sh release windows cross_stitch_gen",
+    "hide": "on_success",
+  },
+  {
+    "label": "clean",
+    "command": "cargo clean && rm -r out/",
+    "hide": "on_success",
+  },
+]
