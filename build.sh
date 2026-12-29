@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # project files to copy the build directory
-EXTRA_FILES=(dmc_threads, readme.md)
+EXTRA_FILES=(dmc_threads readme.md)
 
 # handle program args
 usage() { echo "Usage: $0 <release|debug> <mac|linux|windows> <bin-name>" >&2; exit 1; }
