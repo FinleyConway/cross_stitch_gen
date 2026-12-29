@@ -36,6 +36,7 @@ OUT="out/$PLATFORM/$MODE"
 rm -rf "$OUT" # start clean so stale files aren't there
 
 mkdir -p "$OUT"
+mkdir -p "$OUT/in_images"
 cp "target/$TARGET/$MODE/$BIN_NAME$EXT" "$OUT/"
 
 for item in "${EXTRA_FILES[@]}"; do
