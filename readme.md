@@ -24,5 +24,6 @@ dmc
 
 ## Example template:
 <div style="text-align: center;">
-    <img src="example_template.png" style="display: block; margin: 0 auto;">
+    <img src="images/example_template.png" style="display: block; margin: 0 auto;">
+    <img src="images/before_template.png" width="100">
 </div>
